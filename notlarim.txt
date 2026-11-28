@@ -1,0 +1,5 @@
+git add dosyayı kutuya koyar
+git commit sürümü bilgisayara kaydeder
+git push GitHub'a yükler
+return makinenin sonucunu geri verir
+Python saymaya 0'dan başlar
