@@ -1,12 +1,18 @@
 import csv
+from hesap import ortalama
 
-adet = 0
-toplam = 0
 
-with open("kelimeler.csv", encoding="utf-8") as dosya:
-    for satir in csv.DictReader(dosya):
-        adet = adet + 1
-        toplam = toplam + int(satir["zorluk"])
+def zorluklari_oku(dosya_adi):
+    zorluklar = []
+    with open(dosya_adi, encoding="utf-8") as dosya:
+        for satir in csv.DictReader(dosya):
+            zorluklar.append(int(satir["zorluk"]))
+    return zorluklar
 
-print("Kelime sayısı:", adet)
-print("Ortalama zorluk:", toplam / adet)
+
+try:
+    zorluklar = zorluklari_oku("kelimeler.csv")
+    print("Kelime sayısı:", len(zorluklar))
+    print("Ortalama zorluk:", round(ortalama(zorluklar), 2))
+except FileNotFoundError:
+    print("❌ Dosya bulunamadı. Dosya adını ve klasörü kontrol et.")
