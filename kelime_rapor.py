@@ -6,7 +6,10 @@ def zorluklari_oku(dosya_adi):
     zorluklar = []
     with open(dosya_adi, encoding="utf-8") as dosya:
         for satir in csv.DictReader(dosya):
-            zorluklar.append(int(satir["zorluk"]))
+            try:
+                zorluklar.append(int(satir["zorluk"]))
+            except ValueError:
+                print("⚠️ Bozuk satır atlandı:", satir["kelime"])
     return zorluklar
 
 
